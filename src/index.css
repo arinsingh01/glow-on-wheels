@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-studio-bg: #EAEDF2;
+  --color-studio-card: #FFFFFF;
+  --color-studio-dark: #111214;
+  --color-studio-blue: #0044CC;
+  --color-studio-blue-hover: #0037A8;
+  --color-studio-ink: #111214;
+  --color-studio-muted: #7C828E;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-studio-ink);
+    background-color: var(--color-studio-bg);
+  }
+
+  button:not(:disabled),
+  a[href] {
+    touch-action: manipulation;
+  }
+}
+
+/* Architectural tick-mark ruler border matching reference sections */
+.tick-ruler-dark {
+  height: 14px;
+  background-image: repeating-linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0.22) 0,
+    rgba(255, 255, 255, 0.22) 1px,
+    transparent 1px,
+    transparent 8px
+  );
+  mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
+}
+
+.tick-ruler-light {
+  height: 14px;
+  background-image: repeating-linear-gradient(
+    to right,
+    rgba(17, 18, 20, 0.14) 0,
+    rgba(17, 18, 20, 0.14) 1px,
+    transparent 1px,
+    transparent 8px
+  );
+  mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
+}
+
+/* Accessible visually hidden utility */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Native Carousel horizontal track */
+.studio-carousel-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.studio-carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .studio-carousel-track {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Native Modal Dialog containment & backdrop (Modern Web Guidance) */
+dialog.studio-dialog:modal {
+  overscroll-behavior: contain;
+}
+dialog.studio-dialog::backdrop {
+  background-color: rgba(10, 12, 16, 0.68);
+  backdrop-filter: blur(8px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Deferred form validation (:user-invalid) */
+.studio-input:is(:user-invalid, .user-invalid-fallback) {
+  border-color: #d93025;
+  background-color: #fef2f2;
+}
+.studio-input:is(:user-invalid, .user-invalid-fallback) + .studio-error-msg {
+  display: flex;
+}
+.studio-input:user-valid {
+  border-color: #0044CC;
+}
